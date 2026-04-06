@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html>
+   <head>
+     <title>Verificador de Senhas</title>
+<style>
+
+body{
+font-family: Arial, sans-serif;
+background: linear-gradient(135deg, #6d2e87, #d363e4);
+height: 100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+margin:0;
+}
+
+.container{
+background:rgb(246, 167, 247);
+padding:30px;
+border-radius:12px;
+box-shadow:0 10px 25px rgba(0,0,0,0.2);
+text-align:center;
+width:350px;
+}
+
+h2{
+margin-bottom:20px;
+color:#333;
+}
+
+input{
+width:100%;
+padding:10px;
+border-radius:6px;
+border:1px solid #ccc;
+margin-bottom:15px;
+font-size:16px;
+}
+
+button{
+padding:10px;
+border:none;
+border-radius:6px;
+cursor:pointer;
+margin:5px;
+font-size:14px;
+}
+
+.analisar{
+background:#4CAF50;
+color:white;
+}
+
+.gerar{
+background:#7304db;
+color:white;
+}
+
+.barra{
+height:10px;
+background:#ddd;
+border-radius:10px;
+margin-top:10px;
+overflow:hidden;
+}
+
+.forca{
+height:100%;
+width:0%;
+transition:0.3s;
+}
+
+.fraca{
+background:red;
+width:40%;
+}
+
+.media{
+background:orange;
+width:70%;
+}
+
+.forte{
+background:green;
+width:100%;
+}
+
+#resultado{
+margin-top:10px;
+font-weight:bold;
+}
+
+#explicacao{
+margin-top:10px;
+text-align:left;
+font-size:14px;
+color:#555;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2> 🔐Verificador de Senhas💜 </h2>
+
+<input type="text" id="entradaSenha" placeholder="Digite sua senha">
+
+<button class="analisar" onclick="analisarSenha()">Analisar Senha</button>
+<button class="gerar" onclick="gerarSenha()">Gerar Senha Forte</button>
+
+<div class="barra">
+<div id="forca" class="forca"></div>
+</div>
+
+      <p id="resultado"></p>
+      <p id="explicacao"></p>
+      <p id="senhaGerada"></p>
+
+</div>
+
+<script>
+
+function analisarSenha() {
+
+var senha = document.getElementById("entradaSenha").value
+var pontuacao = 0
+var problemas = []
+
+if (/[A-Z]/.test(senha)) {
+pontuacao++
+} else {
+problemas.push("Adicionar letra maiúscula")
+}
+
+if (/[a-z]/.test(senha)) {
+pontuacao++
+} else {
+problemas.push("Adicionar letra minúscula")
+}
+
+if (/[0-9]/.test(senha)) {
+pontuacao++
+} else {
+problemas.push("Adicionar número")
+}
+
+if (/[^A-Za-z0-9]/.test(senha)) {
+pontuacao++
+} else {
+problemas.push("Adicionar caractere especial")
+}
+
+if (senha.length >= 8) {
+pontuacao++
+} else {
+problemas.push("Usar pelo menos 8 caracteres")
+}
+
+var classificacao = ""
+var classe = ""
+
+if (pontuacao <= 2) {
+classificacao = "Senha Fraca"
+classe = "fraca"
+} 
+else if (pontuacao <= 4) {
+classificacao = "Senha Média"
+classe = "media"
+} 
+else {
+classificacao = "Senha Forte"
+classe = "forte"
+}
+
+document.getElementById("resultado").innerHTML =
+"Pontuação: " + pontuacao + " - " + classificacao
+
+document.getElementById("forca").className = "forca " + classe
+
+if (problemas.length > 0) {
+document.getElementById("explicacao").innerHTML =
+"Para melhorar sua senha:<br> - " + problemas.join("<br> - ")
+} else {
+document.getElementById("explicacao").innerHTML =
+"Excelente! Sua senha é segura."
+}
+
+}
+function gerarSenha() {
+
+var maiusculas = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+var minusculas = "abcdefghijklmnopqrstuvwxyz"
+var numeros = "0123456789"
+var especiais = "!@#$%&*?"
+var todos = maiusculas + minusculas + numeros + especiais
+
+var senha = ""
+
+senha += maiusculas[Math.floor(Math.random() * maiusculas.length)]
+senha += minusculas[Math.floor(Math.random() * minusculas.length)]
+senha += numeros[Math.floor(Math.random() * numeros.length)]
+senha += especiais[Math.floor(Math.random() * especiais.length)]
+
+for (var i = 0; i < 4; i++) {
+senha += todos[Math.floor(Math.random() * todos.length)]
+}
+
+senha = senha.split('').sort(function () {
+return Math.random() - 0.5
+}).join('')
+
+document.getElementById("senhaGerada").innerHTML =
+"Senha forte sugerida: " + senha
+
+document.getElementById("entradaSenha").value = senha
+
+}
+    </script>
+  </body>
+</html>
